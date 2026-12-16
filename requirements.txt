@@ -1,0 +1,9 @@
+Flask>=3.0,<4
+pandas>=2.2,<4
+scikit-learn==1.6.1
+Pillow>=10,<13
+requests>=2.31,<3
+
+joblib==1.6.0
+cloudpickle
+gunicorn

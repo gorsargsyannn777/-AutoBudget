@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Estimate auction prices, Armenian import costs and visible vehicle damage.">
+<title>AutoBudget | Vehicle import estimator</title>
+<link rel="stylesheet" href="/static/site.css">
+<script defer src="/static/site.js"></script>
+</head>
+<body>
+<header class="top"><div class="shell nav">
+<a class="logo" href="#top" aria-label="AutoBudget home"><img class="holiday-logo" src="/static/holiday-logo.png" alt="" width="44" height="44"><span>AutoBudget</span></a>
+<span class="route"><span></span> US AUCTIONS / ARMENIA</span>
+</div></header>
+<main id="top" class="shell">
+<section class="hero" aria-labelledby="title">
+<video id="hero-video" class="hero-video" muted loop playsinline preload="metadata" poster="/static/hero.webp" aria-hidden="true">
+<source src="/static/winter-road.mp4" type="video/mp4">
+</video>
+<div class="hero-copy"><p class="eyebrow">US AUCTIONS TO ARMENIA</p><h1 id="title">A clearer road<br><em>to your next car.</em></h1><p>Estimate the auction price, plan the cost of importing to Armenia, and check for visible damage.</p><a class="button primary" href="#calculator" data-tab="auction">Start an estimate</a></div>
+<p class="hero-holiday">Happy Holidays from AutoBudget</p>
+<button type="button" class="hero-motion" id="hero-motion" hidden>Play background</button>
+</section>
+<section id="calculator" aria-labelledby="tools-title">
+<div class="section-heading"><div><p class="eyebrow">THE WORKSPACE</p><h2 id="tools-title">Vehicle calculator</h2></div><p id="mode" class="status" role="status">Checking model availability…</p></div>
+<div class="tabs" role="tablist" aria-label="Estimation tools">
+<button id="tab-auction" role="tab" aria-selected="true" aria-controls="auction" data-tab="auction"><span aria-hidden="true">◇</span>Auction value</button>
+<button id="tab-import" role="tab" aria-selected="false" aria-controls="import" data-tab="import" tabindex="-1"><span aria-hidden="true">▤</span>Import costs</button>
+<button id="tab-damage" role="tab" aria-selected="false" aria-controls="damage" data-tab="damage" tabindex="-1"><span aria-hidden="true">◎</span>Damage scan</button>
+</div>
+<section class="work" id="auction" role="tabpanel" aria-labelledby="tab-auction">
+<form id="auction-form" class="panel">
+<h3>Vehicle details</h3><p>Enter the auction listing’s make, model and year.</p>
+<div class="fields">
+<label>Make<input id="make" name="make" list="makes" placeholder="e.g. GMC" required maxlength="80"></label>
+<label>Model<input id="model" name="model" list="models" placeholder="e.g. Acadia" required maxlength="80"></label>
+<label>Model year<input id="year" name="year" type="number" min="1950" max="2100" step="1" placeholder="2020" required></label>
+<label>Auction<select id="auction-choice" name="auction"><option value="copart">Copart USA</option><option value="iaa">IAA USA</option></select></label>
+<label>Primary damage<select required name="damage" id="bid-damage"></select></label>
+<label>Auction location<select required name="location" id="bid-location"></select></label>
+</div>
+<datalist id="makes"></datalist><datalist id="models"></datalist>
+<button class="button primary" id="auction-submit" type="submit">Estimate auction value</button>
+<div class="auction-feedback" id="auction-feedback" aria-live="polite" hidden>
+<strong class="amount" id="auction-amount" hidden></strong>
+<p id="auction-note"></p>
+<button class="button secondary" id="send-price" type="button" hidden>Use price in import calculator</button>
+</div>
+</form>
+<section class="panel report" id="model-report" hidden><h3>Model comparison</h3><p id="model-note"></p><div class="table-scroll"><table><thead><tr><th>Model</th><th>Validation MAE</th><th>Validation RMSE</th></tr></thead><tbody id="models-table"></tbody></table></div></section>
+</section>
+<section class="work" id="import" role="tabpanel" aria-labelledby="tab-import" hidden>
+<form class="panel" id="import-form">
+<h3>Import to Armenia</h3>
+<p>Estimate shipping from the US and customs for personal-use passenger cars.</p>
+<div class="fields import-fields">
+<label class="import-wide">Winning bid (USD)<input name="bid" type="number" min=".01" step=".01" required></label>
+<fieldset class="import-auction"><legend>Auction</legend>
+<div class="import-auction-options">
+<label><input name="shipping_auction" type="radio" value="iaa" checked required><span>IAA</span></label>
+<label><input name="shipping_auction" type="radio" value="copart"><span>Copart</span></label>
+</div></fieldset>
+<label>Auction fees (USD)<input name="fees" type="number" min="0" step=".01" placeholder="If known"></label>
+<label class="import-wide">Auction location
+<select name="shipping_yard" required>
+<option value="">Select an auction location</option>
+<option value="other">Other</option>
+</select>
+</label>
+<label class="import-wide" id="custom-yard" hidden>State and auction yard
+<input name="custom_auction_location" placeholder="e.g. TX-HOUSTON" maxlength="103" disabled required>
+</label>
+<label class="import-wide">Shipping (USD)
+<input name="shipping" type="number" min="0" step=".01" aria-describedby="shipping-note">
+<small id="shipping-note" aria-live="polite">Select an auction location to look up shipping.</small>
+</label>
+<label class="import-wide" data-car-field>Fuel type<select name="fuel" required><option value="">Select fuel type</option><option value="gasoline">Gasoline</option><option value="diesel">Diesel</option></select></label>
+<label data-car-field>Vehicle age bracket<input id="import-age" type="text" readonly placeholder="From production date"></label>
+<label data-car-field>Production year or date<input name="production_date" type="text" placeholder="YYYY or YYYY-MM-DD" required></label>
+<label class="import-wide" data-car-field>Engine size (cm³)<input name="engine_cc" type="number" min="1" max="20000" step="1" placeholder="e.g. 1998" required></label>
+<label class="import-wide">Vehicle type<select name="shipping_vehicle" required><option value="sedan">Sedan</option><option value="suv">SUV</option><option value="big_suv">Large SUV</option><option value="pickup">Pickup</option><option value="van">Minivan</option><option value="motorcycle">Motorcycle</option></select></label>
+</div>
+<button class="button primary" type="submit">Calculate import estimate</button>
+</form>
+<div id="import-feedback" aria-live="polite" hidden>
+<p id="import-note" class="import-note"></p>
+<div id="import-totals" hidden>
+<section class="panel import-costs" aria-labelledby="import-breakdown-heading">
+<h3 id="import-breakdown-heading">Purchase and shipping</h3>
+<dl id="breakdown"></dl>
+<div class="import-subtotal"><span id="import-subtotal-label">Total before customs</span><strong id="import-before-customs"></strong></div>
+</section>
+<section class="panel import-costs" id="import-customs" aria-labelledby="import-customs-heading">
+<h3 id="import-customs-heading">Customs payments</h3>
+<dl id="customs-breakdown"></dl>
+<div class="import-subtotal"><span id="import-label"></span><strong id="import-amount"></strong></div>
+</section>
+</div>
+</div>
+</section>
+<section class="work" id="damage" role="tabpanel" aria-labelledby="tab-damage" hidden>
+<form class="panel" id="damage-form"><h3>Analyze visible damage</h3><p>Upload one clear photo and select the visible side.</p><p id="damage-privacy" hidden>When you submit, this photo is sent to Roboflow for analysis.</p>
+<div class="fields">
+<label>Make<input name="make" list="makes" placeholder="e.g. Toyota" required maxlength="80"></label>
+<label>Model<input name="model" list="models" placeholder="e.g. Camry" required maxlength="80"></label>
+<label>Model year<input name="year" type="number" min="1950" max="2100" required></label>
+<label>Photo angle<select name="car_side"><option value="front">Front</option><option value="rear">Rear</option><option value="left">Left</option><option value="right">Right</option><option value="front_left">Front left</option><option value="front_right">Front right</option><option value="rear_left">Rear left</option><option value="rear_right">Rear right</option></select></label>
+</div>
+<label class="upload">Vehicle image <span>JPEG, PNG or WebP · up to 10 MB</span><input name="image" type="file" accept="image/jpeg,image/png,image/webp" required></label>
+<button class="button primary">Analyze photo</button>
+</form>
+<aside class="panel result" aria-live="polite"><p class="eyebrow">DAMAGE RESULTS</p><p id="damage-note">Detected parts and matching local offers will appear here.</p><img id="photo-preview" alt="Vehicle damage analysis" hidden><div id="part-results"></div></aside>
+</section>
+</section>
+<footer><span>AutoBudget</span><span>Auction and import estimates</span></footer>
+</main>
+</body>
+</html>

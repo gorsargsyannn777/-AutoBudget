@@ -1,0 +1,1 @@
+inference-sdk>=1.5,<2
