@@ -1,65 +1,166 @@
-# AutoBudget
+# 🚗 AutoBudget
 
-AutoBudget-ը տեղական Flask կայք է՝ աճուրդային գնի կանխատեսման, Հայաստան ներմուծման նախահաշվի և մեքենայի լուսանկարից տեսանելի վնասների վերլուծության համար։
+**AI-powered vehicle auction price prediction, import cost estimation, and damage analysis.**
 
-## Որտեղ աշխատել
+AutoBudget is a web application designed to help users make informed decisions when purchasing vehicles from US automotive auctions and importing them to Armenia.
 
-- **VS Code** — բացիր ամբողջ AutoBudget պանակը, այստեղ խմբագրիր Flask-ը և կայքի HTML/CSS/JavaScript-ը ու գործարկիր սերվերը։
-- **Jupyter Notebook** — այստեղ ուսումնասիրիր CarBids CSV-ն, պատրաստիր EDA և համեմատիր ML մոդելները։ `Train_Auction.ipynb`-ը կանչում է backend-ի նույն ուսուցման կոդը։
-- **Պահանջներ** — Python 3.11 կամ ավելի նոր։ Եթե Python-ի փաթեթներ կարող ես տեղադրել առանց venv-ի, ստորև հրամանները նույն կերպ աշխատում են։
+## 🌐 Live Website
 
-```sh
-python3 -m pip install -r requirements.txt
+**[Visit AutoBudget](https://autobudget2-1.onrender.com)**
+
+## 🎯 Project Objectives
+
+- Predict final vehicle auction prices using Machine Learning.
+- Estimate the total cost of importing vehicles to Armenia.
+- Detect visible vehicle damage using Computer Vision.
+- Help buyers evaluate potential expenses before participating in auctions.
+
+## 🚀 Main Features
+
+### 📊 Auction Price Prediction
+
+Predicts the final auction price based on six vehicle and auction characteristics:
+
+- Make
+- Model
+- Manufacturing year
+- Auction platform
+- Damage type
+- Auction location
+
+The system provides an estimated auction price and a prediction interval.
+
+### 💰 Import Cost Calculator
+
+Estimates vehicle import expenses, including:
+
+- Vehicle purchase price
+- Transportation costs
+- Customs duties
+- Applicable taxes and additional expenses
+
+The calculator integrates shipping reference rates and exchange rates from the Central Bank of Armenia.
+
+### 🔍 AI Damage Detection
+
+Analyzes uploaded vehicle images using Computer Vision to:
+
+- Identify visible vehicle damage.
+- Detect affected vehicle parts.
+- Display visual detection results.
+- Match identified parts with available replacement prices.
+
+## 📁 Dataset
+
+Historical automotive auction records collected from **CarBids.info**, covering Copart and IAAI auctions.
+
+| Dataset characteristic | Value |
+|---|---:|
+| Total observations | 91,707 |
+| Original features | 11 |
+| Collection period | February – December 2026 |
+| Auction platforms | Copart & IAAI |
+| Target variable | Final bid price (USD) |
+
+Data was collected using Selenium and BeautifulSoup.
+
+## 🧠 Machine Learning Workflow
+
+1. Data collection through web scraping
+2. Data understanding and statistical analysis
+3. Data cleaning and missing value handling
+4. Outlier detection using IQR
+5. Feature engineering and transformation
+6. Categorical encoding and feature scaling experiments
+7. Exploratory Data Analysis (EDA)
+8. Chronological dataset splitting
+9. Model training and comparison
+10. Model evaluation and feature importance analysis
+11. Prediction interval calibration
+12. Web application integration
+
+## 📈 Machine Learning Models
+
+The following regression models were evaluated:
+
+- Dummy Regressor — Baseline
+- Ridge Regression
+- Random Forest Regressor
+- Histogram Gradient Boosting Regressor
+
+The best-performing model was selected based on validation Mean Absolute Error (MAE).
+
+## 🏆 Research Results
+
+| Metric | Result |
+|---|---:|
+| Selected model | Histogram Gradient Boosting |
+| Test observations | 8,932 |
+| Mean Absolute Error (MAE) | $2,377 |
+| R² Score | 0.541 |
+| Target prediction interval coverage | 80% |
+
+Feature importance analysis identified the vehicle's manufacturing year, make, and model as the strongest predictors in the evaluated model.
+
+## 🛠️ Technologies
+
+| Category | Technologies |
+|---|---|
+| Backend | Python, Flask |
+| Frontend | HTML, CSS, JavaScript |
+| Machine Learning | Scikit-learn |
+| Data Processing | Pandas, NumPy |
+| Data Visualization | Matplotlib, Seaborn |
+| Web Scraping | Selenium, BeautifulSoup |
+| Computer Vision | Roboflow, RF-DETR integration |
+| Research Environment | Jupyter Notebook, Google Colab |
+| Deployment | Render |
+| Model Serialization | Joblib |
+
+## 📂 Project Structure
+
+```
+AutoBudget/
+├── app.py
+├── train.py
+├── Train_Auction.ipynb
+├── requirements.txt
+├── static/
+└── data/
+    ├── auction_sales.csv
+    ├── auction.joblib
+    ├── shipping_rates.reference.csv
+    └── parts_prices.example.csv
+```
+
+## ⚙️ Local Installation
+
+Install the required dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+Run the Flask application:
+
+```bash
 python3 app.py
 ```
 
-Բացիր http://127.0.0.1:8000։ Ներմուծման հաշվիչը հասանելի է անմիջապես։ Մոդելները և տեղական գնային տվյալներն ավելացվում են ըստ ստորևի քայլերի։
+Open http://127.0.0.1:8000 in your browser.
 
-## Աճուրդային գին
+## 🔬 Future Improvements
 
-1. Քո անգլերեն CarBids CSV-ն պահիր որպես `data/auction_sales.csv`։
-2. Գործարկիր `python3 train.py data/auction_sales.csv` կամ Jupyter-ում բացիր `Train_Auction.ipynb`։
-3. Ստեղծված `data/auction.joblib` ֆայլը կայքը կկարդա հաջորդ հարցմանը։
+- Expand the historical auction dataset.
+- Include mileage and additional vehicle characteristics.
+- Improve prediction accuracy.
+- Expand vehicle parts pricing coverage.
+- Improve damage detection and repair cost estimation.
 
-CSV-ի անհրաժեշտ դաշտերն են `make,model,year,auction,damage,location,vin,lot_number,final_bid_usd,sale_date_raw`։ Ընդունվում է նաև ISO `sale_date`։ Պահիր հաստատված վաճառքները՝ USD վերջնական գնով։ Auction դաշտի աջակցվող արժեքներն են Copart, IAA կամ IAAI։ Եթե CSV-ում առկա է `location` դաշտը, ուսուցումը պահում է ԱՄՆ նահանգով նշված գրառումները (օրինակ՝ `Atlanta East, GA`)։ Բացակայող վնասվածքը նշվում է unknown։ Կայք փոխանցիր միայն վստահելի, քո կողմից արտահանված joblib ֆայլ։
+## 📌 Disclaimer
 
-Ուսուցման սկրիպտը ժամանակագրական բաժանում է անում և նույն VIN-ը տարբեր split-երում չի օգտագործում։ Համեմատվում են մեդիան baseline-ը, Ridge, Random Forest և Histogram Gradient Boosting։ Հաղթողն ընտրվում է validation MAE-ով, ապա վերաուսուցանվում train և validation տվյալների վրա ու գնահատվում test-ի վրա։ Կայքը ցույց է տալիս համեմատության աղյուսակը։ Իրական dataset-ի չափումներն առաջանում են միայն ուսուցանումից հետո։
-Գնային միջակայքը հաշվարկվում է առանձին ժամանակահատվածի բացարձակ սխալներով՝ 80% թիրախային ծածկույթով։ Թեստային ծածկույթը ամբողջ ընտրանքի համար է։
+AutoBudget provides data-driven estimates for research and informational purposes. Actual auction prices, transportation expenses, customs duties, and repair costs may vary.
 
-## Ներմուծում Հայաստան
+---
 
-Հաշվիչը նախատեսված է ԱՄՆ-ից անձնական օգտագործման համար ներմուծվող բենզինային կամ դիզելային 8703 մարդատար մեքենաների համար։ Արտադրության տարուց կամ ամսաթվից լրացվում է մեքենայի տարիքային խումբը։ USD և EUR փոխարժեքները սերվերը վերցնում է [ՀՀ ԿԲ ծառայությունից](https://www.cba.am/hy/exchange-rates-retrieval/)։ Հաշվիչը օգտագործում է աճուրդի գնման գինը որպես մաքսային արժեքի գնահատական։ Արդյունքի բոլոր տողերն ու ենթագումարները ցուցադրվում են ձևի ներքևում՝ ԱՄՆ դոլարով։
-
-### Տեղափոխման սակագներ
-
-Աճուրդի վայրն ու մեքենայի տեսակն ընտրելիս ձևը լրացնում է [CarMark-ի](https://www.iaa.am/calculators) տեղեկատու տեղափոխման գինը՝ 2026-12-09-ին ստուգված աղյուսակից։ `data/shipping_rates.reference.csv` ֆայլում կա 3,648 տող՝ 304 վայրի գրառում, երկու աճուրդ և վեց տեսակ։ Cedar Rapids-ի երկու տարբեր գրառումներն ընտրացանկում նշված են CarMark-ի ID-ներով։ `Other` ընտրելով կարելի է լրացնել այլ վայր ու ձեռքով գրել գինը։
-
-Սեփական հաստատված սակագները ավելացրու `data/shipping_rates.csv` ֆայլում՝ ըստ `data/shipping_rates.example.csv` ձևաչափի։ Աճուրդի արժեքներն են `copart` և `iaa`, իսկ մեքենայի տեսակները՝ `sedan`, `suv`, `big_suv`, `pickup`, `van` և `motorcycle`։ Դատարկ `location`-ը նշում է նահանգի ընդհանուր սակագին։ Ձեռքով մուտքագրված առաջարկը և սեփական գնացուցակը գերակայում են CarMark-ի գնահատականի նկատմամբ։ Մոտոցիկլի արդյունքը ցույց է տալիս մինչև մաքսազերծումը հաշվարկված գումարը։
-
-Հաշվարկի աղբյուրներ՝ [ԵՏՀ որոշում 107](https://docs.eaeunion.org/documents/317/8824/), [ՀՀ հարկային օրենսգիրք](https://www.arlis.am/en/acts/226064) (165, 171 և 179 հոդվածներ) և [ՊԵԿ՝ արտադրության ամսաթվի պայմանական ընտրության մասին](https://exim.src.am/transport)։
-
-## Roboflow Damage Scan (Mac)
-
-Skillfactory-ի hosted մոդելով Mac-ում տեղական GPU պետք չէ։ Լուսանկարը ուղարկվում է Roboflow-ին, իսկ Python-ը ստացված part-specific labels-ը համադրում է տեղական գների CSV-ի հետ։
-
-1. Roboflow-ում ստացիր API բանալի և հաստատիր հասանելիությունը `car-damage-c1f0i/1` մոդելին։
-2. AutoBudget պանակում գործարկիր `python3 -m pip install -r requirements-roboflow.txt`։
-3. macOS Terminal-ում գործարկիր `read -s "ROBOFLOW_API_KEY?Roboflow API key: "`, մուտքագրիր բանալին և սեղմիր Enter։ Հետո գործարկիր `export ROBOFLOW_API_KEY` և `python3 app.py`։
-4. Բացիր http://127.0.0.1:8000 և փորձիր Damage Scan-ը։ Եթե երկու ծառայություններն էլ կարգավորված են, Roboflow-ն է օգտագործվում։ Փոխարինելու համար կարող ես կարգավորել `ROBOFLOW_MODEL_ID`։
-5. Գների CSV-ում մոդելից եկող մասերը նշիր, օրինակ, `Front Bumper`, `Hood`, `Headlight`։ Եթե մոդելը չի որոշում աջ/ձախ կողմը, ստուգիր այն նախքան կողմ-հատուկ մաս ընտրելը։ Ընդհանուր `dent` կամ `scratch` պիտակները միայն ցույց են տրվում նկարի վրա, դրանց անունով մասի գին չենք ընտրում։
-
-[Մոդելի փորձարկման էջ](https://universe.roboflow.com/skillfactory/car-damage-c1f0i)
-
-## Այլընտրանք՝ RF-DETR ծառայություն և տեղական պահեստամասեր
-
-1. [RF-DETR նախագծում](https://github.com/Tarpit59/car-damage-and-parts-segmentation) ներբեռնիր մասերի և վնասների պատրաստի կշիռները և հետևիր README-ի տեղադրմանը։ Նախագծի upstream պահանջները նկարագրում են CUDA միջավայր։ Mac-ում կայքը կարող է աշխատել տեղական, իսկ GPU մոդելը՝ առանձին համակարգչում կամ GPU սերվերում։
-2. Գործարկիր upstream Flask սերվերը։ AutoBudget-ի Python սերվերը կապիր դրա հասցեին։ Մեկ համակարգչի դեպքում օրինակն է `DAMAGE_SERVICE_URL=http://127.0.0.1:5000 python3 app.py`։ Հեռավոր սերվերի դեպքում օգտագործիր քո կողմից կառավարվող, անվտանգ հասանելիությամբ endpoint։
-3. AutoBudget-ը լուսանկարը փոխանցում է upstream-ի `POST /analysis/upload` հասցեին՝ `image` և `car_side` դաշտերով, վերադարձնում կոմպոզիտ պատկերը և օգտագործում `analytics.parts` արդյունքները։ Upstream սերվերը կարող է ժամանակավորապես պահել վերբեռնված պատկերները։ Նախ ստուգիր դրա պահման քաղաքականությունը, եթե գործարկում ես իրական օգտատերերի համար։
-4. `data/parts_prices.example.csv` վերնագիրը պատճենիր `data/parts_prices.csv` և ներմուծիր քո տեղական գնացուցակը։ Օգտագործիր մեքենայի իրական համատեղելի տարիներն ու upstream մասի պիտակը, օրինակ՝ `Left_Headlight`։ Առանձին պահիր աջ և ձախ մասերը։ `price_amd`-ը թիվ է, իսկ `image_url` և `source_url` դաշտերը՝ հրապարակելի HTTP(S) հղումներ։ Ցուցադրվող գները վաճառողների առաջարկներ են։ Հաստատիր OEM համատեղելիությունն ու վերանորոգել/փոխարինել որոշումը մինչև պատվիրելը։
-
-## Ֆայլեր
-
-- `app.py` — Flask և API։
-- `train.py` — CSV մաքրում, մոդելների համեմատություն և արտահանում։
-- `static/` — frontend։
-- `data/` — տեղադրիր քո CSV-ները և վստահելի մոդելի ֆայլը։
+**AutoBudget — Combining Machine Learning, Computer Vision, and automotive market analytics.**
