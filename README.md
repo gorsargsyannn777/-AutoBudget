@@ -6,7 +6,7 @@ AutoBudget is a web application designed to help users make informed decisions w
 
 ## 🌐 Live Website
 
-**[Visit AutoBudget](https://autobudget2-1.onrender.com)**
+**[Visit AutoBudget](https://autobudget-o34j.onrender.com/#calculator)**
 
 ## 🎯 Project Objectives
 
